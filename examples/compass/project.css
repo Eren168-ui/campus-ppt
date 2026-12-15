@@ -1,0 +1,15 @@
+:root{--paper:#0b111b;--ink:#fff8ed;--accent:#ffce82;--muted:#e4dccc}
+.slide{background:linear-gradient(95deg,#060c16f5,#070c16d9),url(media/dusk.jpg) center/cover}
+.cover{background:linear-gradient(90deg,#02060f8c,transparent 79%),url(media/dusk.jpg) center/cover}
+.cover .copy{align-self:start;padding:2.2cqw 0 0 1.5cqw;gap:1.4cqw}
+.cover h1{font-size:9.2cqw;color:#ffe1a8}
+.cover .copy p{font-size:2.4cqw}
+.cover .copy .label{color:#f2d5a8;font-size:1.45cqw;letter-spacing:.16em}
+.display{font-family:Georgia,var(--serif);font-size:6cqw}
+.slide .copy p{font-size:1.78cqw}
+.slide.cover .copy p:last-child{font-size:2.4cqw}
+.plan figure{height:20cqw}
+.plan .steps{align-items:start}
+.plan h2{font-size:2.2cqw;color:var(--accent);margin-bottom:.6cqw}
+.plan p{font-size:1.54cqw}
+.plan .steps>div{border-top:1px solid #ffce8270;padding-top:1.15cqw}

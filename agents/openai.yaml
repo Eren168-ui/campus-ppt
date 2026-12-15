@@ -1,0 +1,4 @@
+interface:
+  display_name: "校园答辩与展陈设计（campus-ppt）"
+  short_description: "先做离线 HTML，再逐页导出图片型 PPTX，附三套竞赛实例与展板工具"
+  default_prompt: "用 $campus-ppt 根据本次比赛要求和真实素材完成答辩稿，先做好离线 HTML，再导出并核对每页一张整图的 PPTX。"

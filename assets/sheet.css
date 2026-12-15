@@ -1,0 +1,23 @@
+/* Set --sheet-w and --sheet-h in the project's own CSS, in px, mm, cm or in. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+[data-sheet] {
+  position: relative;
+  width: var(--sheet-w);
+  height: var(--sheet-h);
+  container-type: inline-size;
+  isolation: isolate;
+}
+[data-sheet] img { display: block; max-width: 100%; object-fit: contain; }
+@page { margin: 0; }
+@media print {
+  html, body { margin: 0; padding: 0; background: transparent; }
+  [data-preview-only] { display: none !important; }
+  [data-sheet] {
+    margin: 0;
+    transform: none;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

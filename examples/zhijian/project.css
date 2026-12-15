@@ -1,0 +1,18 @@
+:root{--paper:#faf8f2;--ink:#202732;--accent:#a43221;--muted:#414b57}
+.slide{background:var(--paper) url(media/bg_content.jpg) center/cover}
+.cover{background-image:url(media/bg_cover.jpg)}
+.cover .copy{align-self:start;gap:1.3cqw;margin-left:4cqw}
+.cover h1{font-size:10.4cqw;letter-spacing:.12em}
+.cover h1 em{padding-left:.2cqw}
+.cover .copy .label{font-size:1.54cqw;color:var(--accent);letter-spacing:.16em}
+.slide .display{font:500 6cqw/1.1 Georgia,var(--serif)}
+.slide .copy p{font-size:1.79cqw}
+.slide:not(.cover){background-image:linear-gradient(#faf9f400 50%,#faf9f4aa),url(media/bg_content.jpg)}
+.steps{height:100%;gap:2.4cqw;padding-bottom:4cqw;align-items:stretch}
+.steps article{display:grid;grid-template-rows:auto 12cqw auto;align-content:center;gap:1.2cqw}
+.steps article h2{font-size:2.16cqw}
+.steps article h2 em{font-family:Georgia,serif;margin-right:1cqw}
+.steps article p{font-size:1.55cqw;min-height:5cqw}
+.steps article img{object-position:top}
+.slide footer{background:#faf9f2a6}
+.cover footer{background:none}

@@ -1,0 +1,16 @@
+{
+  "name": "campus-ppt",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "export": "node scripts/export-deck.mjs",
+    "check": "node scripts/export-deck.mjs --check"
+  },
+  "dependencies": {
+    "playwright": "^1.52.0",
+    "pptxgenjs": "^4.0.1",
+    "jszip": "^3.10.1"
+  }
+}

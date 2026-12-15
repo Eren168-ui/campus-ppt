@@ -1,0 +1,54 @@
+/* 放映容器示例：.stage > section.slide > header + main.evidence + footer。
+   导航代码切换 section 的 hidden。各主题自行提供颜色与字体。 */
+body { margin: 0; }
+.stage {
+  width: min(100vw, calc(100vh * 16 / 9));
+  aspect-ratio: 16 / 9;
+  position: relative;
+  margin: auto;
+  container-type: inline-size;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 3cqw 4cqw;
+  gap: 1.4cqw;
+  font: 1.65cqw/1.45 system-ui, sans-serif;
+}
+.slide[hidden] { display: none; }
+.slide h1 { margin: 0; font-size: 3.4cqw; line-height: 1.2; }
+.slide p { margin: .45em 0 0; }
+.evidence {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 2.5cqw;
+  align-items: center;
+}
+.evidence figure { margin: 0; min-width: 0; min-height: 0; height: 100%; }
+.evidence figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* 仅在独立放映页启用整套打印。逐页明确入选，避免打印备页。 */
+@media print {
+  @page { size: 1280px 720px; margin: 0; }
+  [data-screen-only] { display: none !important; }
+  .stage[data-print-deck] {
+    width: 1280px;
+    aspect-ratio: auto;
+    display: block;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .stage[data-print-deck] > .slide { display: none; }
+  .stage[data-print-deck] > .slide[data-print-slide] {
+    display: grid !important;
+    position: relative;
+    width: 100%;
+    height: 720px;
+    break-inside: avoid;
+    break-before: page;
+  }
+}

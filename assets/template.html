@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>校园项目答辩模板</title>
+  <link rel="stylesheet" href="./stage.css">
+  <link rel="stylesheet" href="./theme.css">
+  <script src="./deck.js" defer></script>
+  <style>
+    :root{--paper:#f7f6f2;--ink:#182e36;--accent:#9e4224;--muted:#38525b}
+    .cover{background:#132d37;color:#fffaf3;--accent:#ead7ae;--muted:#f3e8db}
+    .cover .copy{align-self:center;gap:2cqw}
+    .cover h1{font-size:7cqw}
+    .slot{display:grid;place-items:center;background:#e2e8e7;color:#344e5a;font-size:1.7cqw;padding:3cqw}
+    .steps h2{color:var(--accent);margin-bottom:1.3cqw}
+    .pair figure{grid-template-rows:minmax(0,1fr) auto}
+  </style>
+</head>
+<body>
+  <main class="stage" data-print-deck>
+    <!-- 复制 section 新增页面。保留 data-print-slide 才会导出。 -->
+    <section class="slide cover" data-print-slide aria-label="封面">
+      <header><span>项目答辩</span></header>
+      <div class="copy"><h1>作品名称</h1><p>用一句话说清谁会用它解决什么问题。</p></div>
+      <footer><span>按当届要求填写组别和作品编号</span></footer>
+    </section>
+    <section class="slide" data-print-slide aria-label="使用场景" hidden>
+      <header><span>使用场景</span></header>
+      <div class="body">
+        <h1>用户在哪一步遇到了困难？</h1>
+        <div class="steps">
+          <div><h2>起点</h2><p>交代用户当时手里的材料和想完成的任务。</p></div>
+          <div><h2>困难</h2><p>用一条实际观察解释为什么原有做法行不通。</p></div>
+          <div><h2>目标</h2><p>给出现场能够验证的成功条件。</p></div>
+        </div>
+      </div>
+      <footer><span>写明观察来源</span><b data-number></b></footer>
+    </section>
+    <section class="slide" data-print-slide aria-label="实机证据" hidden>
+      <header><span>实机证据</span></header>
+      <div class="body">
+        <h1>用户做了一次操作，界面发生了什么变化？</h1>
+        <div class="split" style="--cols:1.8fr 1fr">
+          <!-- 用实际图片替换整个 .slot。例如 <img src="media/demo.png" alt="操作后的结果"> -->
+          <figure><div class="slot">实机截图或原型照片</div><figcaption>说明界面状态和版本</figcaption></figure>
+          <div class="copy"><h2>先看这处变化</h2><p>把要读的字段按原文摘出来，再说明它如何回答上一页的问题。</p></div>
+        </div>
+      </div>
+      <footer><span>写明演示条件</span><b data-number></b></footer>
+    </section>
+    <section class="slide" data-print-slide aria-label="同条件对照" hidden>
+      <header><span>同条件对照</span></header>
+      <div class="body">
+        <h1>只改变一个条件，比较两次结果</h1>
+        <div class="pair">
+          <figure><div class="slot">原有方法</div><figcaption>同一输入下的基线结果</figcaption></figure>
+          <figure><div class="slot">当前方案</div><figcaption>指出可直接比较的差别</figcaption></figure>
+        </div>
+      </div>
+      <footer><span>注明数据口径、样本量与适用范围</span><b data-number></b></footer>
+    </section>
+    <section class="slide cover" data-print-slide aria-label="致谢" hidden>
+      <header></header>
+      <div class="copy"><h1>谢谢各位评委</h1><p>欢迎提问</p></div>
+      <footer><span></span><b data-number></b></footer>
+    </section>
+    <!-- 视频页：使用 <video controls playsinline preload="metadata" poster="media/still.jpg" src="media/demo.mp4"></video>。PPTX 只显示 poster。 -->
+  </main>
+</body>
+</html>
