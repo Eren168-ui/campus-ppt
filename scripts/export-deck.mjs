@@ -31,7 +31,16 @@ async function run(){
     const page=await ctx.newPage();
     page.setDefaultTimeout(12000);
     page.on('pageerror',e=>errors.add(e.message));
-    page.on('requestfailed',r=>errors.add('资源加载失败 '+r.url().slice(0,180)));
+    // Chrome can stop a successful local media read after buffering the needed frames.
+    const bufferedMedia=new WeakSet();
+    page.on('response',res=>{
+      if(res.ok() && res.url().startsWith('file:') && res.request().resourceType()==='media')
+        bufferedMedia.add(res.request());
+    });
+    page.on('requestfailed',r=>{
+      if(bufferedMedia.has(r) && r.failure()?.errorText==='net::ERR_ABORTED')return;
+      errors.add('资源加载失败 '+r.url().slice(0,180));
+    });
     await ctx.route(/^https?:/i,r=>{errors.add('离线依赖 '+r.request().url().slice(0,180));return r.abort();});
     await page.goto(pathToFileURL(input).href,{waitUntil:'load'});
     await page.addStyleTag({content:'[data-screen-only]{display:none!important} *,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important}'});
@@ -59,6 +68,7 @@ async function run(){
             img.loading='eager'; waits.push(img.decode().catch(()=>{throw Error('图片不可用 '+img.getAttribute('src')?.slice(0,100));}));
           }
           for(const v of el.querySelectorAll('video')) if(visible(v)){
+            if(v.error) return '视频加载或解码失败 '+v.currentSrc.slice(0,100);
             if(!v.poster) return '视频需要本地 poster 封面，或为导出另设静态页';
             const img=new Image(); img.src=v.poster; await img.decode();
             img.style.cssText='height:100%;width:100%;object-fit:contain;min-height:0';

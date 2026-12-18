@@ -9,7 +9,8 @@
   <script src="./deck.js" defer></script>
   <style>
     :root{--paper:#f7f6f2;--ink:#182e36;--accent:#9e4224;--muted:#38525b}
-    .cover{background:#132d37;color:#fffaf3;--accent:#ead7ae;--muted:#f3e8db}
+    /* 生图完成后在 :root 中设置 --deck-bg，整套沿用同一底图与字色。 */
+    .slide{background:var(--paper) var(--deck-bg,none) center/cover no-repeat;color:var(--ink)}
     .cover .copy{align-self:center;gap:2cqw}
     .cover h1{font-size:7cqw}
     .slot{display:grid;place-items:center;background:#e2e8e7;color:#344e5a;font-size:1.7cqw;padding:3cqw}

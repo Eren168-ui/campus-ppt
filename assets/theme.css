@@ -27,6 +27,14 @@ body{background:#121416;color:var(--ink);font-family:var(--sans)}
 .art,.slide figure{display:grid;grid-template-rows:minmax(0,1fr);height:100%;margin:0}
 .slide figure:has(figcaption){grid-template-rows:minmax(0,1fr) auto;gap:.85cqw}
 .art img,.slide figure img,.slide video{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+/* A poster and its optional loop share the same box, mask and stacking order. */
+:where(.motion-slot,[data-motion-src]){position:relative;display:block;pointer-events:none}
+:is(.motion-slot,[data-motion-src])>img,[data-motion-src]>video{display:block;width:100%;height:100%;object-fit:contain}
+[data-motion-src]>video{position:absolute;inset:0}
+[data-motion-src]>video[hidden]{display:none!important}
+@media screen and (prefers-reduced-motion:no-preference){
+  [data-motion-src]>video:not([hidden])+img{opacity:0}
+}
 .slide figcaption{font-size:1.38cqw;text-align:center;color:var(--muted)}
 .copy{display:grid;align-content:center;gap:1.3cqw}
 .copy p{font-size:1.81cqw;line-height:1.63}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从项目到答辩稿 · campus-ppt</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:1080px;margin:auto;padding:32px 5% 60px;color:#172e30;background:#f8f7f2;font:17px/1.7 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+header,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #bfc9c6;padding-bottom:18px;font-size:15px}
+a{color:#125a52;text-underline-offset:4px}
+h1{margin:30px 0 18px;font:700 clamp(30px,5.1vw,52px)/1.3 "Songti SC",SimSun,serif}
+h2{font-size:21px;margin:0 0 12px}
+main{display:grid;grid-template-columns:1fr 1.2fr;gap:5%;margin:24px 0 36px}
+p{margin:6px 0 16px}
+em{color:#9b492b;font-style:normal;font-weight:700;margin-right:10px}
+aside{padding:24px;background:#e6eeea;border-top:3px solid #155750}
+textarea,button{font:inherit}
+textarea{resize:vertical;width:100%;height:11em;padding:14px;background:#fffefa;color:inherit;border-radius:4px;border:1px solid #889e96;margin:0 0 12px;display:block}
+button{border:none;background:#124f48;color:white;padding:9px 20px;cursor:pointer;border-radius:5px}
+button:hover{background:#23665e}
+small,#hint{font-size:14px;color:#405552}
+details{border-top:1px solid #c7cecb;padding:14px 0}
+summary{font-weight:bold;cursor:pointer}details p{margin:10px 0 0}
+@media(max-width:760px){main{display:block}aside{margin:22px 0;padding:16px}textarea{height:13em}}
+</style>
+<header><strong>campus-ppt　/　2026.12.18.1</strong><a href="examples/index.html">打开三套答辩示例 ↗</a></header>
+<h1>把你的项目讲给评委听</h1>
+<p>准备好原稿、作品照片、软件截图和比赛要求。先检查材料里有没有不便外传的姓名、账号和链接。</p>
+<main><section><h2><em>01</em>让 AI 读到材料</h2>
+<strong>用聊天助手</strong>
+<p>在新对话中上传下载的 Skill 完整包和项目材料。读不了 ZIP 就解压，单独上传 SKILL.md、slides.md 和材料。上传不了 Markdown 时，直接粘贴文件正文。</p>
+<strong>用电脑上的 Agent</strong>
+<p>将解压后的 campus-ppt 文件夹和项目材料放在同一目录。用 Agent 打开这个目录，确认它能看到 campus-ppt/SKILL.md。</p>
+<small>网页只帮你准备文字，不会上传文件或调用模型。</small></section>
+<aside><h2><em>02</em>改成你的要求，发给 AI</h2>
+<textarea aria-label="答辩需求" spellcheck="false">请用附件里的 campus-ppt Skill 为我的项目做一套比赛答辩 PPT。
+
+我的项目是【名称】，帮助【谁】解决【什么问题】。答辩限时 3 分钟，16∶9，匿名。请参照原稿和评分表，重点展示【最想让评委看到的功能】。另附逐页讲稿。</textarea>
+<div class="actions"><button type="button">复制需求</button><span id="hint" role="status">替换【】内容，按比赛要求改时长。</span></div></aside></main>
+<h2><em>03</em>拿到文件，断网试一次</h2>
+<p>新作默认先生成同一风格的无字底图，再排离线 HTML，最后导出图片型 PPTX。双击成品目录里的 index.html，按 F 全屏、方向键翻页、O 选页。检查实拍和截图是否真实，视频能否播放。打开 PPTX 核对每页画面。视频和互动保留在 HTML，改字也回到 HTML。</p>
+<details><summary>助手没读到 Skill 或不会生图怎么办？</summary><p>请它报出实际读到的版本和项目文件名。本版为 2026.12.18.1。没有生图工具时，把它给出的底图提示词交给能生图的工具，再把无字原图传回原对话。生成图仅用于背景，产品和数据使用原件。</p></details>
+<details><summary>只有代码，没有文件怎么办？</summary><p>将完整项目交给能读写文件和运行脚本的 Agent。仅查看示例无需安装软件。需要本地导出时，请按 <a href="README.md">README.md</a> 的“导出 PPTX”准备 Node.js 和浏览器。只发本机路径，普通网页聊天框读不到文件。</p></details>
+<script>
+const box=document.querySelector('textarea'),hint=document.getElementById('hint');
+document.querySelector('button').onclick=async()=>{
+ if(!box.value.trim()){hint.textContent='请先填写答辩需求。';box.focus();return}
+ try{await navigator.clipboard.writeText(box.value);hint.textContent='已复制，请与项目材料一起发给 AI。'}
+ catch{box.focus();box.select();hint.textContent='已选中全文，请按 Ctrl+C 或 ⌘C 复制。'}
+};
+box.oninput=()=>hint.textContent='修改后可重新复制。';
+</script></html>

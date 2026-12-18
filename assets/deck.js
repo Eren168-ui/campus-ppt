@@ -31,6 +31,42 @@
   document.body.append(nav);
   const [prev, list, next, full] = nav.children;
   let at = -1, start = null, timer;
+  // Only explicitly marked artwork can animate. The original img stays in the layout.
+  const still = matchMedia('print, (prefers-reduced-motion: reduce)');
+  const artwork = pages.flatMap(page => [...page.querySelectorAll('[data-motion-src]')]
+    .map(box => ({page, box, img:box.querySelector(':scope > img')}))
+    .filter(item => item.img && item.box.dataset.motionSrc));
+  function syncMotion() {
+    for (const item of artwork) {
+      const {page, box, img} = item;
+      if (page !== pages[at] || document.hidden || still.matches || page.dataset.judgeMode === 'true') {
+        if (item.video) { item.video.hidden=true; item.video.pause(); }
+        continue;
+      }
+      if (!item.video) {
+        const video = item.video = document.createElement('video');
+        video.dataset.screenOnly = '';
+        video.setAttribute('aria-hidden','true');
+        video.muted = video.loop = video.playsInline = video.hidden = true;
+        video.poster = img.currentSrc || img.src;
+        video.onplaying = () => { if (!video.paused) video.hidden=false; };
+        video.onerror = video.onwaiting = video.onpause = () => { video.hidden=true; };
+        video.src = box.dataset.motionSrc;
+        img.before(video);
+      }
+      const {video} = item;
+      if (video.paused && !video.error) video.play().catch(() => {
+        if (video.paused) video.hidden=true;
+      });
+    }
+  }
+  if (artwork.length) {
+    still.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+    const modes = new MutationObserver(syncMotion);
+    for (const page of new Set(artwork.map(item => item.page)))
+      modes.observe(page,{attributes:true,attributeFilter:['data-judge-mode']});
+  }
   const reveal = () => {
     nav.classList.add('awake');
     clearTimeout(timer);
@@ -45,6 +81,7 @@
       p.hidden = i!==at;
       buttons[i].setAttribute('aria-current', i===at ? 'page' : 'false');
     });
+    syncMotion();
     prev.disabled = at===0;
     next.disabled = at===pages.length-1;
     nav.classList.remove('awake');
@@ -65,7 +102,7 @@
     } catch { full.textContent='请用浏览器全屏'; reveal(); }
   }
   function play() {
-    const video = pages[at].querySelector('video');
+    const video = pages[at].querySelector('video:not([data-motion-src] > video)');
     if (!video) return;
     if (video.paused) video.play().catch(()=>{video.controls=true;});
     else video.pause();
